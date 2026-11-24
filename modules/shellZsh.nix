@@ -14,6 +14,7 @@
 			enable = true;
 			enableCompletion = true;
 			autosuggestions.enable = true;
+			interactiveShellInit = "meow -l";
 			syntaxHighlighting.enable = true;
 
 			histSize = 10000;
@@ -25,6 +26,7 @@
 				plugins = [ "git" ];
 				theme = "essembeh";
 			};
+
 		};
 
 		environment.systemPackages = with pkgs; [
@@ -32,6 +34,7 @@
 			fastfetch
 			git
 			jq
+			meow
 			ripgrep
 			rtk
 			socat
