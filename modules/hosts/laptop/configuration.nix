@@ -21,7 +21,7 @@
 		];
 
 		# Boot
-		boot.kernelPackages = pkgs.linuxPackages_latest;
+		boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest-zen4;
 		boot.loader.efi.canTouchEfiVariables = true;
 		boot.loader.limine = {
 			enable = true;

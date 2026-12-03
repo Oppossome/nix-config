@@ -15,7 +15,11 @@
 			fsType = "ext4";
 		};
 
-		boot.initrd.luks.devices."luks-d1682b77-7dde-4ab4-bcd4-131fbfe17547".device = "/dev/disk/by-uuid/d1682b77-7dde-4ab4-bcd4-131fbfe17547";
+		boot.initrd.luks.devices."luks-d1682b77-7dde-4ab4-bcd4-131fbfe17547" = {
+			device = "/dev/disk/by-uuid/d1682b77-7dde-4ab4-bcd4-131fbfe17547";
+			allowDiscards = true;
+			bypassWorkqueues = true;
+		};
 
 		fileSystems."/boot" = { 
 			device = "/dev/disk/by-uuid/7A61-B2BE";

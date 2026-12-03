@@ -18,7 +18,7 @@
 			self.nixosModules.hostsDesktopHardware
 		];
 
-		boot.kernelPackages = pkgs.linuxPackages_latest;
+		boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
 		boot.loader.grub.device = "/dev/sda";
 		boot.loader.grub.enable = true;
 		boot.loader.grub.useOSProber = true;

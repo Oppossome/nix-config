@@ -18,7 +18,10 @@
 		# Nix configuration
 		nix.settings.experimental-features = [ "nix-command" "flakes" ];
 		nix.settings.auto-optimise-store = true;
+		nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
+		nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
 		nixpkgs.config.allowUnfree = true;
+		nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
 
 		programs.appimage = {
 			enable = true;
