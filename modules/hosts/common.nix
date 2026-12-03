@@ -50,7 +50,7 @@
 			enable = true;
 			flake = "/etc/nixos";
 			upgrade = false;
-			flags = [ "--print-build-logs" "--recreate-lock-file" "--commit-lock-file" ];
+			flags = [ "--print-build-logs" "--recreate-lock-file" ];
 			dates = "02:00";
 			randomizedDelaySec = "45min";
 		};
