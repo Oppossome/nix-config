@@ -14,6 +14,7 @@
 			inputs.home-manager.follows = "home-manager";
 		};
 
+		nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 		nixos-hardware.url = "github:NixOS/nixos-hardware";
 		nix-index-database = {
 			url = "github:nix-community/nix-index-database";
