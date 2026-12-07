@@ -18,6 +18,8 @@
 		# Nix configuration
 		nix.settings.experimental-features = [ "nix-command" "flakes" ];
 		nix.settings.auto-optimise-store = true;
+		nix.daemonCPUSchedPolicy = "idle";
+		nix.daemonIOSchedClass = "idle";
 		nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ];
 		nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
 		nixpkgs.config.allowUnfree = true;
@@ -72,6 +74,9 @@
 			core.sharedRepository = "group";
 		})}";
 
+		# The CachyOS kernel enables zswap by default; with zram as the swap device
+		# that compresses pages twice. Use zram alone.
+		boot.kernelParams = [ "zswap.enabled=0" ];
 		zramSwap.enable = true;
 
 		# Audio stack.

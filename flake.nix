@@ -26,6 +26,10 @@
 			url = "github:numtide/llm-agents.nix";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
+		recap = {
+			url = "github:Oppossome/recap-qt";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 		zen-browser = {
 			url = "github:youwen5/zen-browser-flake";
 			inputs.nixpkgs.follows = "nixpkgs";

@@ -1,5 +1,7 @@
 { self, inputs, ... }: {
 	flake.nixosModules.desktopPlasma = { pkgs, helpers, lib, ... }: {
+		imports = [ inputs.recap.nixosModules.default ];
+
 		services.desktopManager.plasma6.enable = true;
 		services.displayManager.plasma-login-manager.enable = true;
 		environment.plasma6.excludePackages = with pkgs.kdePackages; [
@@ -7,6 +9,7 @@
 			kate
 			plasma-browser-integration
 			qrca
+			spectacle
 		];
 
 		# Enable KDE Connect
@@ -19,6 +22,15 @@
 		};
 
 		programs.partition-manager.enable = true;
+		programs.recap = {
+			enable = true;
+			settings = {
+				general.launch_at_login = true;
+				capture.enter_action = "copy";
+				shortcuts.capture_menu = "Super+Shift+S";
+				shortcuts.history = "Super+Shift+Z";
+			};
+		};
 		environment.systemPackages = with pkgs; [
 			kdePackages.kamoso
 			kdePackages.sddm-kcm # KDE SDDM Manager
@@ -45,22 +57,14 @@
 		home-manager.users = helpers.mapUsers (user: {
 			programs.plasma.enable = true;
 			
-			programs.plasma.configFile.spectaclerc = {
-				General.clipboardGroup = "PostScreenshotCopyImage";
-				ImageSave.translatedScreenshotsFolder = "Screenshots";
-				VideoSave.translatedScreencastsFolder = "Screencasts";
-				VideoSave.videoSaveLocation="file:///home/${user}/Videos/Replays/";
-			};
-
-			programs.plasma.spectacle.shortcuts = {
-				captureRectangularRegion = "Meta+Shift+S";
-			};
-
 			programs.plasma.configFile.kwinrc = {
 				Windows.PerOutputVirtualDesktops = true;
 				EdgeBarrier.CornerBarrier = false;
 				EdgeBarrier.EdgeBarrier = 0;
 			};
+
+			# Disable Baloo file indexing (file search isn't used).
+			programs.plasma.configFile.baloofilerc."Basic Settings"."Indexing-Enabled" = false;
 
 			xdg.configFile."autostart/waywallen.desktop" = {
 				force = true;
